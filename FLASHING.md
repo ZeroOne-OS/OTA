@@ -5,9 +5,12 @@ In the commands below, `<date>` is the build date (for example `20261203`), `<ty
 ## Pre-installation
 
 - Unlocked bootloader
-- HyperOS latest stable Global firmware is required (Global OS3.0.x)
+- HyperOS 4 Global firmware (`OS4.0.2.0.XOLMIXM`) is already included in the ROM — no separate firmware flash is needed
 - Pixel Google apps (GMS) are already included in the ROM — no separate GApps package is needed
 - A PC with the latest Android platform-tools (`adb` and `fastboot`)
+
+> **Warning — Do not use OrangeFox or other third-party recoveries.**
+> Only flash ZeroOne OS using the included **ZeroOne recovery** (`adb sideload`) or the built-in **System Updater**. OrangeFox's high-speed flash skips firmware partitions by default and modifies OTA/AVB metadata, which can cause a hard brick (EDL).
 
 ## First time installation (clean flash)
 
@@ -44,9 +47,9 @@ Coming from HyperOS, Evolution X, DerpFest, or any other ROM? Perform a clean fl
 ## Updating from a previous ZeroOne OS 17 build (OTA / Dirty Flash)
 
 1. Open **Settings → System → System updates**. When a newer build is published, tap **Download**, then **Install**, and **Reboot** once finished (recommended).
-2. Alternatively, download the zip manually and install via **Local update** in the Updater app, or via `adb sideload` in recovery without formatting data.
+2. Alternatively, download the zip manually and install via **Local update** in the Updater app, or via `adb sideload` in **ZeroOne recovery** without formatting data (do not use OrangeFox).
 
-The A/B update installs to the inactive slot while you continue using your phone. If anything fails to boot, the device automatically rolls back to the previous working slot.
+The A/B update installs the ROM and included firmware atomically to the inactive slot while you continue using your phone. If anything fails to boot, the device automatically rolls back to the previous working slot.
 
 ## Verify your download (optional)
 
