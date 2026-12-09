@@ -1,3 +1,65 @@
+## 2026-12-09
+
+### Introducing Zero App Suite
+- **Zero App Suite**: ZeroOne OS's own core apps, designed together and built into the ROM (**ZeroOne Phone**, **Messages**, **Contacts** and **Gallery**), with one look in **Material 3 Expressive** or **Soft Depth**, one wallpaper-based colour palette, one **Pure black** switch and the same floating dock in every app. OTP detection, spam filtering, private vaults, local voicemail and backups all run on the phone with no cloud account
+- **ZeroOne Messages**, **Contacts** and **Gallery** are now the default SMS, contacts and gallery apps next to ZeroOne Phone; **Google Messages**, **Google Contacts**, **Google Photos** and **Google Maps** are no longer preinstalled (all can still be installed from the Play Store; apps that embed Google Maps keep working through Play services)
+- All four apps follow **Settings → Display → Dark theme → Pure black** (fully black toolbars, lists and dialogs); the style switch moved into each app's settings, and **swipe left/right switches categories** in Phone Recents, Contacts, Messages and Gallery
+- Lists end just above the floating dock with gestures or 3-button navigation
+
+### ZeroOne Phone 2.0
+- Redesigned in M3 Expressive and Soft Depth: editorial header with Call Vault shortcut, floating capsule navigation, detached dialpad button and a sculpted dialpad sheet
+- **Recents** with filter chips (All, Missed, Incoming, Outgoing, Recordings), grouped day cards, call note previews and quick actions (WhatsApp, Telegram, Note, Copy)
+- Added **Local Voicemail**, an on-device answering machine: auto-answer after 10–30 s or with a one-tap **Voicemail** button, offline TTS or recorded greetings (**Greeting Studio**), a live banner with one-tap **Pick Up**, and a **Voicemails** inbox in the Call Vault
+- **Contacts** tab with one-tap call buttons, refreshed Speed Dial tiles, Call Vault and in-call Monet call poster; fixed the search bar and dialpad drawing under the status bar
+
+### ZeroOne Messages 2.0
+- Redesigned inbox with instant search, smart filters (All, Unread, OTP, Personal, Spam), pinned conversations, reshaped bubbles and a floating composer with **Quick Reply** chips
+- **One-tap Copy OTP** (English and Indonesian) in the notification, inbox and bubbles, plus one-tap copy for courier tracking numbers and VA / booking codes
+- **Private Vault** (fingerprint or PIN, hidden notification previews), auto-delete old OTPs after 24 h or 7 days, auto-silence and archive keyword spam
+- **Scheduled SMS** (kept across reboots), **Undo Send**, Dual-SIM quick switch, Starred Messages, Mark all read, pinch-to-zoom text and local **SMS backup & restore**
+
+### ZeroOne Contacts 2.0
+- Redesigned with search pill, filter chips (All, Favorites, Google, Local, Duplicates), **My Card** with offline QR vCard, Favorites strip and account badges (Google, CardDAV, SIM, Local)
+- New **Groups** page with member counts and **New group**; **Quick Contact** with call (preferred SIM), SMS, WhatsApp and Telegram actions
+- Added **Fix & Manage** hub: per-account sync overview with **Sync now**, lossless duplicate merge, Indonesian number normaliser (08xx → +62 8xx) and offline vCard backup & restore
+
+### ZeroOne Gallery 2.0
+- New photo timeline (2/3/4 columns, filters for Favorites, Videos, HDR/RAW, Screenshots), album grid with pinning and a camera shortcut in the dock
+- **Viewer** with zoom, video trim, EXIF sheet, Favorite, Vault and **Privacy Share** (strips location and EXIF); deleting now moves to the next photo
+- **Select multiple photos** (long-press, then tap) to share, trash or select all
+- **Utilities**: biometric **Private Vault**, duplicate & burst cleaner, old screenshot sweeper and the 30-day **Recycle Bin**; **Studio editor** with 6 film presets, sliders, rotate, Auto Enhance and non-destructive **Save copy**
+
+### Bluetooth & Audio
+- **aptX Adaptive & aptX Lossless** are back for Snapdragon Sound earbuds (up to 96 kHz / 24-bit, offloaded to the DSP) instead of falling back to plain aptX
+- **LHDC 5.0** is now encoded on the DSP, so **Dolby Atmos works with LHDC** (before, Dolby was silently bypassed while LHDC played) and LHDC uses less CPU
+- Codec choice per headphone is remembered across reconnects; fixed call volume dropping a step at low levels, Bluetooth resets after repeated reconnects, AVRCP reconnect and startup noise; faster transfers to iPhones, better AirPods and REDMI Buds 8 Pro compatibility; Bluetooth no longer turns itself back on by default
+- **Dolby volume leveler** now only works on media: notification, ringtone and alarm sounds are no longer made louder
+
+### Security & Upstream
+- **December 2026 security patch** (`2026-12-01`), synced with LineageOS: AAC no longer goes silent on headsets that advertise more bit rate than their link carries (e.g. Jabra Evolve2 75), and the lock-screen PIN pad accepts digits from non-QWERTY hardware keyboards
+
+### Camera, Recovery & Encryption
+- Fixed **all cameras failing** ("camera disconnected", 0 cameras) on units with the second-source camera modules (AAC IMX882 / Sunny OV08F / Sunny OV20B40, mostly CN hardware) since build 20261206
+- Fixed **installing ROM zips from internal storage** in ZeroOne Recovery ("Error exit from the fuse process")
+- Added **Wipe → Format data & change encryption** to turn forced encryption off (**DFE**) or back on without a separate zip; the choice survives later formats and OTA updates
+- Fixed the recovery back icon and an f2fs `linear_lookup` permission error
+
+### SystemUI, Fonts & Personalization
+- **100 new font styles** (AxionOS font pack) in Wallpaper & style and ZeroOne Hub → System fonts: Inter, JetBrains Mono, OnePlus Sans, SamsungOne, Ndot, HarmonyOS Sans, Ubuntu, Oswald, Nunito and more
+- **Custom fonts** (ZeroOne Hub) now offer a restart after install or reset so the status bar, home screen and open apps switch too, and no longer crash SystemUI when installed or switched
+- Added **Colored notification icons** toggle in ZeroOne Hub → Icon packs (full-colour status bar icons, like HyperOS)
+- Fixed a **SystemUI crash loop** with non-vector icon packs (e.g. OOS, Acherus, Filled); Wi-Fi & signal icons from RRO icon packs now apply to the status bar
+- Fixed App Lock / Cloax crash risk with the new shade, Recents hiding previews after fingerprint unlock with the screen off, and double outlines with the **Monet Outline** and **Frosted Glass** shade styles
+
+### System & ZeroEngine
+- Play Store no longer auto-installs the Tensor-only **Pixel Camera** on a clean flash (Play certification intact; GCam mods can still be installed manually)
+- **Dual Apps**: fixed an app picker loop when opening links or files, and the chosen copy is now remembered
+- **HeatGuard**: the emergency confirmation now shows above the main card
+
+### Known Issues
+- LHDC 1000 kbps and fixed 320 kbps still play without Dolby (they are encoded on the CPU)
+- by.U (Telkomsel) VoLTE does not register on the OS4 firmware (XL and other carriers work normally)
+
 ## 2026-12-07
 
 ### Security & Upstream
