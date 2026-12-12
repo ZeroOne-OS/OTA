@@ -1,6 +1,11 @@
 ## 2026-12-12
 
-*Development changelog for changes after the 9 December OTA.*
+*Cumulative changelog for all changes since the 9 December OTA (10–12 December).*
+
+### ZeroOne Recovery 2.0 & DFE
+- Redesigned **ZeroOne Recovery 2.0** with **Dark** and **Light** modes.
+- Added **Wipe → Migrate legacy DFE (keep data)** for users who previously flashed the legacy DFE zip. Recovery verifies that `userdata` is already unencrypted before migrating to built-in DFE so your data stays intact and future OTA updates keep DFE automatically without flashing a separate zip.
+- New users who want DFE can use **Wipe → Format data & change encryption** directly in ZeroOne Recovery (no external DFE zip needed; the choice survives future OTAs).
 
 ### ZeroOne Gallery
 - Shows up to 48 recent photos and videos while the full library loads. Grid refreshes preserve your scroll position, and opening a photo uses the tapped thumbnail while the sharper image loads.
@@ -12,37 +17,24 @@
 ### Zero App Suite & Settings
 - Redesigned **ZeroOne Phone**'s incoming, outgoing, active and on-hold call screens with a floating controls dock, clearer SIM and call status, a recording timer, and quick access to call notes. Call Details and Phone Settings now follow the ZeroOne 2.0 theme and Pure Black.
 - Updated the **Contacts** editor and settings and the **Messages** archive, blocked list, conversation options, forwarding and settings screens to match ZeroOne 2.0 and Pure Black.
-- Redesigned **About phone** with a hardware overview, build date, and separate Android and vendor patch levels. Fixed the duplicate empty ZeroOne version row. The Onyx vendor patch level now reports **2026-11-01**, matching the bundled HyperOS 4 vendor image.
+- Redesigned **About phone** with a hardware overview, build date, and separate Android and vendor patch levels. Fixed the duplicate empty ZeroOne version row. Onyx now uses the **OS4.0.2.0.XOLMIXM** build fingerprint and reports vendor patch level **2026-11-01**, matching the bundled HyperOS 4 vendor image.
 
-### SystemUI & ZeroOne Hub
+### SystemUI, Display & ZeroOne Hub
+- Integrated **ZeroOne Hub** directly into Settings, added search across Hub features, and completed the Indonesian translation.
 - Added **ColorOS 17 Liquid Acrylic** styles for Control Center, the notification shade, Dynamic Island and the lock screen. The **Master System Style** picker can apply the matching styles together.
-- Refined **HyperOS 3** Control Center with the updated squircle layout, Smart Hub and media card. Redesigned **Nothing OS 3.0** Quick Settings with a monochrome palette, red accents and four rows per page.
-- Control Center edit mode now matches the selected preset. Fixed swipe-up dismissal in **Dual Shade** when the notification list is scrollable.
-- The Keybox manager now explains what **Duck RKP HTTP 444** means when the device is unregistered. Skipped unnecessary Keybox setting lookups for non-system apps.
+- Refined **HyperOS 3** Control Center with the updated squircle layout, Smart Hub and media card. Redesigned **Nothing OS 3.0** Quick Settings with a monochrome palette, selective red accents and four rows per page.
+- Control Center edit mode now matches the selected preset. Fixed swipe-up dismissal and horizontal switching in **Dual Shade**, plus rapid slider updates in the volume panel.
+- Added a **Back Arrow** studio with 16 styles, live previews and custom colours, and optional status bar brightness gestures for the unlocked screen and lock screen.
+- Added a **Limit to 60 Hz in battery saver** switch (enabled by default; turning it off lets Battery Saver retain the configured refresh rate) and an opt-in **Record audio from all apps** setting for screen recording (including games using AAudio MMAP).
+- Dynamic Island keeps a consistent width when switching between chips.
+- The Keybox manager now explains **Duck RKP HTTP 444** when the device TEE is unregistered with Google RKP, and skips unnecessary Keybox setting lookups for non-system apps.
 
-### ZeroEngine
-- Hides **Bypass Charging**, **Battery Hold** and **Wet Touch** when the device lacks the required controls. Device profiles can hide other unsupported tools, and the TCP selector no longer offers BBR as a fallback on kernels without it.
-
-## 2026-12-11
-
-*Includes changes from 10 December and follow-ups after the 9 December build.*
-
-### ZeroOne Recovery 2.0
-- Redesigned the recovery interface with **Dark** and **Light** modes.
-- Added **Wipe → Migrate legacy DFE (keep data)** for supported installations that already use legacy disabled forced encryption. Recovery checks that userdata is already unencrypted before migrating the DFE setting.
-
-### ZeroOne Hub, Display & SystemUI
-- Integrated **ZeroOne Hub** into Settings, added search across Hub features, and completed the Indonesian translation.
-- Added a **Back Arrow** studio with 16 styles, live previews and custom colours. Added optional status bar brightness gestures for the unlocked screen and lock screen.
-- Added a **Limit to 60 Hz in battery saver** switch, enabled by default. Turning it off lets Battery Saver retain the configured refresh rate.
-- Dynamic Island keeps a consistent width as you switch between its chips. Fixed horizontal switching in **Dual Shade** and rapid slider updates in the volume panel.
-- Added an opt-in **Record audio from all apps** setting for screen recording, including playback from apps that ordinarily opt out and games using AAudio MMAP.
-
-### Onyx Kernel, Audio & Performance
+### Onyx Kernel, Audio, Performance & ZeroEngine
 - Updated the kernel to **Linux 6.6.164** and merged Qualcomm platform, display, graphics, camera and WLAN updates.
 - Matched **perfd**, BoostFramework and the workload classifier to **HyperOS 4 OS4.0.2.0.XOLMIXM**, including the classifier data required at startup. Disabled PreKill, which could evict cached apps when launching heavier ones.
-- Fixed auto-brightness switching into and out of the foreground game's display profile. Moved manual **WALT sched_boost** to Expert mode so the Heavy game profile can keep Qualcomm's automatic scheduling pipeline.
+- Fixed auto-brightness switching into and out of the foreground game's display profile, and moved manual **WALT sched_boost** to Expert mode so the Heavy game profile keeps Qualcomm's automatic scheduling pipeline.
 - Fixed an audio HAL failure when starting **LHDC** DSP playback and kept the Bluetooth codec active when switching between game and media audio.
+- **ZeroEngine** now auto-hides **Bypass Charging**, **Battery Hold** and **Wet Touch** when the device lacks the required controls, supports `disabled_features` in `device.json`, and no longer falls back to BBR on kernels without it.
 
 ## 2026-12-09
 

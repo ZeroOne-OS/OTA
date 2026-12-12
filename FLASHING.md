@@ -51,6 +51,16 @@ Coming from HyperOS, Evolution X, DerpFest, or any other ROM? Perform a clean fl
 
 The A/B update installs the ROM and included firmware atomically to the inactive slot while you continue using your phone. If anything fails to boot, the device automatically rolls back to the previous working slot.
 
+## Disabled Forced Encryption (DFE) — optional
+
+ZeroOne Recovery includes built-in DFE support that persists across future OTA updates without flashing a separate DFE zip.
+
+- **New DFE installation:** in **ZeroOne Recovery**, select **Wipe → Format data & change encryption** and choose **Disable forced encryption (DFE)**. (This formats `userdata`.)
+- **Migrating from a legacy DFE zip (keep data):** if you previously used the external `dfe_onyx.zip` and want to update cleanly via OTA without losing data:
+  1. Flash the latest `recovery-<date>.img` (or update to a build with ZeroOne Recovery 2.0) and boot into **ZeroOne Recovery**.
+  2. Select **Wipe → Migrate legacy DFE (keep data)**. Recovery verifies that `userdata` is already unencrypted before enabling built-in DFE.
+  3. Reboot to system (or sideload the latest OTA). Future OTAs will preserve DFE automatically — do not flash the legacy DFE zip again.
+
 ## Verify your download (optional)
 
 Verify all downloaded files against `SHA256SUMS` in the same download folder:
