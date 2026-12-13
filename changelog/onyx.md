@@ -1,3 +1,32 @@
+## 2026-12-13
+
+*Changes since the 12 December OTA release.*
+
+### Dynamic Island & Heads-Up Studio
+- Added **5 customizable Heads-Up variants** (Default Island, Expressive Card, Liquid Glass, Minimal Ticker, and Split Bubble) with custom corner radius, action/app-name toggles, swipe gestures (media & torch), open animations, and live activity controls.
+- Fixed **Heads-Up Blur** across both standard AOSP heads-up notifications and all 5 Dynamic Island alert variants, with live **Blur Intensity (0–200%)** and **Opacity (0–100%)** controls.
+
+### Animation, Sound & Font Live Preview Studio
+- Added **12 Screen-Off** and **12 Screen-On** GPU shader animations, **12 OEM App Open/Close** & **10 Activity** transitions (ColorOS, iOS, HyperOS, OneUI, OriginOS, Pixel, Nothing, plus full-window Slide, Bounce & Depth), and **RR8 Scrolling Animations** (12 styles × 8 interpolators) across both `AbsListView` and modern `RecyclerView` apps.
+- Shipped **10 Lock & Unlock sound packs** with live reload.
+- Added interactive live previews in **Animation Studio** and real typeface previews in **System Fonts**.
+
+### Lockscreen Security, Gestures, Volume & ZeroOne Hub
+- Added a **Lock screen security** section in ZeroOne Hub: **Disable Quick Settings on lock screen** (supports both Classic and Dual Shade), **Power menu on lock screen**, **Scramble PIN layout**, **Quick PIN unlock** (supports 4–5+ digit PINs), and **Show/hide Emergency button**.
+- Exposed **Per-app volume control** directly inside **Volume Panel Studio**.
+- Added **Gestures & quick actions** (three-finger swipe screenshot, double-tap to sleep on status bar & lock screen, long-press Power for torch with auto-off timeout) and **Gesture navigation bar** customization (hide pill, width, and thickness).
+- Cleaned up duplicate/overlapping settings across ZeroOne Hub and synced **Launcher3**'s App Open Style with ZeroOne Hub.
+
+### Status Bar, Telephony & Launcher
+- Ported **ColorOS VoLTE, VoNR, Vo5G, and VoWiFi** status bar icons (credits: Ghosuto / Lunaris-AOSP).
+- Added **5G SA NR badge fallback** when data RAT reports `UNKNOWN` while registered on NR (credits: Sachin / Onyx-Odyssey).
+- Fixed a WMShell edge case with unavailable per-profile SystemUI contexts, and set the Launcher3 dock search bar to open Google Search by default.
+
+### Onyx Kernel, Performance & ZeroEngine
+- Fixed a permanent QoS boost latch in `cpu_boost`/`kprofiles`, made KProfiles mode 0 true-off, and restricted display per-frame CPU/bus boost (`msm: sde`) to KProfiles mode 5 with an opt-in `frame_boost` toggle to eliminate sustained high thermals.
+- **ZeroEngine**: disabled KProfiles in game profiles so Qualcomm `perfd`/WALT manages clocks freely, added a toggleable **Frame Boost** switch (default ON) for **Ultra Bypass**, and added a **Where Winds Meet** profile.
+- Raised **ZRAM to 8 GiB** on 12 GB RAM `onyx` units for smoother multitasking.
+
 ## 2026-12-12
 
 *Cumulative changelog for all changes since the 9 December OTA (10–12 December).*
