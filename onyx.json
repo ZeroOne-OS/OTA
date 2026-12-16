@@ -1,12 +1,12 @@
 {
   "response": [
     {
-      "datetime": 1797197613,
-      "filename": "ZeroOne-v17-20261213-onyx-OFFICIAL-f4023a68df.zip",
-      "id": "f4023a68df479a7e3497ba96fbdc7ce3f286bad041380eaaad49a915a6826dcf",
+      "datetime": 1797403711,
+      "filename": "ZeroOne-v17-20261216-onyx-OFFICIAL-999f378f22.zip",
+      "id": "999f378f222fbcd3ac7e006cdf24df814045e4b6d3bc5aa23b7971b9c2429bb7",
       "romtype": "OFFICIAL",
-      "size": 4726205448,
-      "url": "https://sourceforge.net/projects/zeroone-os/files/onyx/17/20261213/ZeroOne-v17-20261213-onyx-OFFICIAL-f4023a68df.zip/download",
+      "size": 4728926749,
+      "url": "https://cdn.fakhrads.dev/onyx/17/20261216/ZeroOne-v17-20261216-onyx-OFFICIAL-999f378f22.zip",
       "version": "17"
     }
   ]

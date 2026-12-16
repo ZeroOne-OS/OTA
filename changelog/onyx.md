@@ -1,3 +1,49 @@
+## 2026-12-16
+
+*Changes since the 13 December OTA release.*
+
+### New ZeroOne `0ne` Identity & Bootanimation
+- Introduced the new slashed-zero **`0ne`** brand emblem across the **Settings** homepage hero, **ZeroOne Hub**, and **About phone**.
+- Replaced the default boot animations with the new **60 fps `0ne Signature` Dynamic Monet** boot animation in both **Pure White** and **AMOLED Dark** variants, adapting to your active wallpaper Monet accent colors.
+
+### Settings & ZeroOne Hub Redesign
+- **Settings Homepage**: Joined the device hero card and **ZeroOne Hub** card at the top, replaced the legacy 10-card grid with a compact **2×2 Live Status Bento** (**Network** with live **5G NSA** detection, **Battery**, **Storage**, and **Display**), and organized the remaining tiles into clean semantic groups (**Device**, **Personal**, **Privacy & security**, **System**).
+- **Monet-Harmonized Bento Cards**: Dynamic Bento card palettes now gently harmonize toward your active wallpaper's Monet seed (including subtle monochrome scaling on neutral wallpapers), with icon backdrops matching the active global icon shape.
+- **Settings Layout Editor**: Added a top-right tune button opening a **ModalBottomSheet** with a live mini-wireframe preview for Homepage style, Columns, Card colour, and Icon shape, while keeping power-user options under **Advanced layout & cards**.
+- **About Phone**: Refined editorial hero banner with diagonal stripes, dynamic **Official** badge, editable device name, three tonal stat pills (**Android**, **Patch**, **Kernel**), quick **Copy info** & **Open Hub** pills, 2×2 hardware spec grid, clean storage bar, and dedicated copy buttons on **Kernel** and **Build number** (preserving 7-tap Developer Options).
+- **ZeroOne Hub**: Replaced the bulky top banner with an editorial header and circular back/search buttons, upgraded **System look** with mini QS wireframe previews (**M3 Expressive**, **Liquid Glass**, **Liquid Acrylic**, plus **Custom** badge), compacted **Active Now** into a live-refreshing 2×2 status grid with a Play Integrity status indicator, and grouped **All Hub Settings** into three dynamic-count category sub-screens (**Interface & look**, **Privacy & apps**, **System & about**).
+
+### Zero Launcher
+- Added **iOS-style multi-touch dragging** on the Home screen:
+  - Hold an icon with one finger and **swipe left/right with a second finger** to switch workspace pages smoothly (automatically creating a new empty page at the end when needed).
+  - While holding an icon, **tap additional Home/Hotseat app icons with a second finger** to stack them together (with fly-in animation, haptic feedback, peeking preview stack, and a Monet count badge) and drop the entire batch atomically into vacant cells or directly into a new or existing folder.
+
+### SystemUI, Lockscreen, Display & Accessibility
+- **Lockscreen Date, Weather & Clocks**: Restored **Lockscreen Date**, **Weather**, and **Next Alarm** in `SceneContainer`, and added **6 built-in ZeroOne lockscreen clock styles** (**Cupertino**, **Editorial Serif**, **Tall Condensed**, **Terminal Mono**, **Evolve**, and **Cyber Play**).
+- **Landscape Dual Shade**: Automatically falls back from separate Dual Shade overlays to a combined side-by-side landscape shade on phones so Quick Settings and Notifications are accessible in one pull-down.
+- **Quick Settings Stability**: Fixed intermittent Quick Settings / Dual Shade freezes (motion snapshot iteration, idle loop cleanup, overlay mirror/edit cleanup on hide, gated blur, vertical slider pointer handling, and media pager listener).
+- **Heads-Up & Dynamic Island**: Fixed **Heads-Up notification** alert card background/text color mismatch across light and dark themes, and tightened **Dynamic Island** pill width per content type (`72–180 dp`, default `96 dp`) so status bar and notification icons are no longer crowded out.
+- **Screen-On Animation & Fingerprint Ring**: Gated custom screen-on reveal shaders strictly to interactive display wakes (`POLICY_BRIGHT` / `POLICY_DIM`), fixing the issue where the screen-on reveal animation fired every time the screen-off fingerprint ring or an ambient pulse lit up, while still playing smoothly when unlocking or waking directly from an active ring.
+- **Adaptive Refresh Rate & Min/Max Hz**: Enabled SurfaceFlinger idle (`800 ms`) and display power (`1000 ms`) timers so Adaptive refresh rate properly steps down when idle instead of staying locked at 120 Hz, and replaced the single refresh-rate selector with separate **Minimum** and **Maximum refresh rate** controls (`60`, `90`, `120 Hz`).
+- **Live Caption & Live Translate**: Fixed the **Live Caption** button re-appearing on the volume panel after a reboot (added a dedicated toggle in ZeroOne Hub and blocked background re-enable), and updated Android 17 `DeviceConfig` flags so **Live Translate** can be cleanly turned off.
+
+### Play Integrity & Duck RKP (POCO F7 / onyx)
+- Pinned the stock pre-fix HyperOS 2 **KeyMint V3 TA** (`OS2.0.204.0.VOLMIXM` `keymaster.img`) alongside HyperOS 4 firmware so **on-device Duck RKP Keybox generation** works out of the box with lockscreen intact on both Global and CN `onyx` units.
+- Updated **ZeroOne Hub** Play Integrity auto-fetch to pull active major/QPR Pixel preview builds directly from Google FlashStation.
+
+### Linux 6.12 Kernel & Virtual A/B Compression (POCO F7 / onyx)
+- **Upgraded default kernel to Linux 6.12.121 (`android16-7-ZeroKernel`)**: Full SM8735 / `onyx` bring-up with WALT dynamic `task_struct` allocation, LLCC/SPS/clock/IOMMU fastmap/UFS H8 clock fixes, DRM/KGSL 6.12 compatibility (`vma_set_file`, `FOP_UNSIGNED_OFFSET`, `cont_splash` backlight restore), SSR ramdump stability & `ramoops` preservation, `/odm/firmware` search path fix, `hal_camera_default` SELinux `cgroup` read permission (eliminating continuous audit spam), and clean `datarmnet` pool allocation—while carrying forward BBRv3 + FQ, `kcompressd`, ZSTD 1.5.6, `ntsync`, Gunyah AVF fixes, KProfiles/cpu_boost fixes, and HyperOS 4 PPS / 22.5W reverse charging.
+- **Virtual A/B Compression (VABC + LZ4)**: Enabled LZ4 userspace snapshots (`vabc_features.mk`) and `snapuserd` in recovery to prevent legacy `dm-snapshot` COW overflows during local and OTA updates.
+  - *Upgrade note:* Users updating from pre-VABC builds (`20261213` or older) may need a one-time **Recovery sideload** (or `fastbootd` flash) to transition cleanly to VABC; all subsequent local & OTA updates will work seamlessly.
+
+### Touch Responsiveness & ZeroEngine
+- **Dual Daily / Gaming Touch Tuning**: Raised Novatek SPI clock to 48 MHz (100 MHz QUP ceiling), added dynamic NT36532 IRQ CPU-affinity switching between daily and gaming sampling rates, tuned the THP game profile while preserving battery-friendly 120 Hz daily defaults, synced `MOVE_JITTER` (`mode 206`) across profiles in ZeroEngine, and tightened `frameworks/native` touch resampling for snappier 120 Hz input.
+- **Xiaomi SMotion SuperCore & SuperAlgo**: Added opt-in per-game switches and level sliders (`1–3`, default OFF) in **ZeroEngine** via `ITouchFeature` HAL, with automatic reset on game exit and live A/B testing toggles in Touch Test.
+
+### Audio & Bluetooth (POCO F7 / onyx)
+- **Voice Call Crackling**: Aligned `vendor.audio_hal.period_size` to stock `480`, eliminating crackling/static audio on speaker and earpiece during voice calls (IMO, WhatsApp, and other VoIP/voice apps).
+- **LHDC 5.0 Playback**: Fixed LHDC V5 DSP offload channel split mode, quality index, and audio PAL session bitwidth tagging on device switch and compress offload so LHDC TWS earbuds play reliably without going silent.
+
 ## 2026-12-13
 
 *Changes since the 12 December OTA release.*
