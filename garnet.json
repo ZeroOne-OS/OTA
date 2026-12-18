@@ -1,12 +1,12 @@
 {
   "response": [
     {
-      "datetime": 1797151106,
-      "filename": "ZeroOne-v17-20261213-garnet-OFFICIAL.zip",
-      "id": "a2264f59688cc4b2253d0547be6dd698836549f089fb525171b512020bb833b5",
+      "datetime": 1797570217,
+      "filename": "ZeroOne-v17-20261218-garnet-OFFICIAL-ae0e0f5a20.zip",
+      "id": "ae0e0f5a20460f2bc97bbb5535ffa3bfb228a8b5670564fed15197ea96b187ac",
       "romtype": "OFFICIAL",
-      "size": 3130633220,
-      "url": "https://sourceforge.net/projects/jotanh-downloadhub/files/ZeroOne/garnet/ZeroOne-v17-20261213-garnet-OFFICIAL.zip/download",
+      "size": 3134552391,
+      "url": "https://cdn.fakhrads.dev/garnet/17/20261218/ZeroOne-v17-20261218-garnet-OFFICIAL-ae0e0f5a20.zip",
       "version": "17"
     }
   ]
