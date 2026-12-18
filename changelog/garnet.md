@@ -1,3 +1,12 @@
+## 2026-12-18
+
+### Device
+- **SystemUI:** Improved Smoothness in 25%
+- **Overlay:** Enabled BoostFramework
+
+### Dolby
+- **APP:** Updated to new ZeroDolby
+- **Codecs:** Fixed Dolby Codecs Detection
 ## 2026-12-13
 
 ### Device
