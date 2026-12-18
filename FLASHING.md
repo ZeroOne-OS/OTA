@@ -9,8 +9,7 @@ In the commands below, `<date>` is the build date (for example `20261203`), `<ty
 - Pixel Google apps (GMS) are already included in the ROM — no separate GApps package is needed
 - A PC with the latest Android platform-tools (`adb` and `fastboot`)
 
-> **Warning — Do not use OrangeFox or other third-party recoveries.**
-> Only flash ZeroOne OS using the included **ZeroOne recovery** (`adb sideload`) or the built-in **System Updater**. OrangeFox's high-speed flash skips firmware partitions by default and modifies OTA/AVB metadata, which can cause a hard brick (EDL).
+> **Recovery note:** Flashing with the included **ZeroOne recovery** (`adb sideload`) or the built-in **System Updater** is recommended. Installing via **OrangeFox (Ofox)** is also reported working, as long as you **do not switch A/B slots or modify partitions mid-flash** and let the flash finish normally before rebooting.
 
 ## First time installation (clean flash)
 
@@ -47,7 +46,7 @@ Coming from HyperOS, Evolution X, DerpFest, or any other ROM? Perform a clean fl
 ## Updating from a previous ZeroOne OS 17 build (OTA / Dirty Flash)
 
 1. Open **Settings → System → System updates**. When a newer build is published, tap **Download**, then **Install**, and **Reboot** once finished (recommended).
-2. Alternatively, download the zip manually and install via **Local update** in the Updater app, or via `adb sideload` in **ZeroOne recovery** without formatting data (do not use OrangeFox).
+2. Alternatively, download the zip manually and install via **Local update** in the Updater app, via `adb sideload` in **ZeroOne recovery**, or via **OrangeFox (Ofox)** without formatting data (do not switch slots/partitions mid-flash).
 
 The A/B update installs the ROM and included firmware atomically to the inactive slot while you continue using your phone. If anything fails to boot, the device automatically rolls back to the previous working slot.
 
