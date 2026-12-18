@@ -1,3 +1,33 @@
+## 2026-12-18
+
+*Changes since the 16 December OTA release.*
+
+### Zero Lock Studio (Native Lockscreen Clock & Depth Engine)
+- **Native SystemUI & ThemePicker Integration**: Embedded **Zero Lock Studio** directly into Android's `ClockRegistry` (`ZEROONE_LOCK_STUDIO`) and `SceneContainer` (`Clock.Large` / `Clock.Small`) with seamless **Wallpaper & Style** sync, live wallpaper-change detection, and 1:1 preview-to-lockscreen rendering across both normal and compact notification states (zero notification overlap or Smartspace clipping).
+- **14 Clock Layouts & 26 Curated Presets**: Added **Split Bar**, **Analog Hybrid**, **Dot Matrix**, **Word Clock**, **Magazine Cover**, and **Spatial Orbit** alongside stacked/editorial/bleed layouts, organized with **Simple** and **Advanced** UX modes, pinned live preview, 2-finger pinch-to-zoom, drag-to-reposition, Undo, fullscreen preview, on-device **Magic Wallpaper Palette**, and 1-tap **Magic Remix**.
+- **11 GPU AGSL Materials**: Added **Liquid Mercury Chrome**, live animated **Aurora Plasma Silk**, and **Frosted Acrylic** alongside **Liquid Glass**, **Gyro Metallic**, **Iridescent**, **Neon**, **Duotone**, **Hollow**, **Gradient**, and **Solid**, with centered shader coordinates and live hardware gyro tilt.
+- **On-Device AI Depth & Scene Effects**: Integrated on-device **U2-Net-P** subject cutout (with stale-cutout guard when changing wallpapers), **Backdrop Art** (**Color-Pop B&W**, **Cinema**, **Duotone Poster**, **Matte Frame**), and awake-only **Live Ambient FX** (**Floating Bokeh**, **Starlight**, **Aurora**, **Rain**) with zero AOD battery drain.
+
+### Serene Editorial Redesign (ZeroDolby, ZeroEngine, ZeroOne Hub & Settings)
+- Renamed `LunarisDolby` to **ZeroDolby** and unified **ZeroDolby**, **ZeroEngine**, **ZeroOne Hub** (including category tabs & **About OS**), **About Phone**, and the **Settings** homepage hero under the new **Serene Editorial Material 3 Expressive** design across both Dark and Light modes.
+- Standardized **Settings** bento summary card heights uniformly across rows and columns.
+
+### Zero Launcher & LMOFreeform 120 Hz
+- **Expandable Folders**: Added HyperOS 4-style free drag-resize expandable folders on the Home screen with live neighbor reflow, tap-outside dismissal, and a concentric bottom-right corner grip matching the folder's curve.
+- **Multi-Drag Fix**: Dropping a multi-dragged icon stack onto **Remove from home** now removes every stacked item instead of only the first, and dropping into an open folder adds the full batch cleanly.
+- **LMOFreeform 120 Hz**: Enabled full **120 Hz** refresh rate rendering for floating windows, redesigned the floating window frame chrome, and added a **Minimize** button to send floating windows to Recents instead of closing them.
+
+### SystemUI, Quick Settings, Lockscreen Security & Display
+- **Universal Dolby Vision Toggle**: Added an instant, no-reboot **Dolby Vision** switch under **Settings → Display → Color** (automatically shown only on Dolby Vision-capable displays), filtering disabled HDR formats across both `Display.getHdrCapabilities()` and Android 14+ `Display.Mode.getSupportedHdrTypes()`.
+- **Quick Settings & Dynamic Island**: Unified Quick Settings and Dual Shade backdrop blur tint, unlocked **5 and 6 columns** in separate Dual Shade mode, and aligned **Dynamic Island** panel width and padding to Quick Settings across all DPIs.
+- **Lockscreen Security**: Closed remaining secure lockscreen bypasses for **Quick Settings** and **Power menu** when restricted, and clarified the lockscreen Power menu toggle wording.
+- **Dual ALS & Universal Device Flags**: Fixed **Dual Ambient Light Sensor** torch suppression on multi-camera devices so turning on the flashlight no longer spikes screen brightness, and gated device-specific policies (`BoostFramework`, `Dual ALS`, maintainer overlay) behind universal ZeroOne build flags.
+
+### Audio, Bluetooth & POCO F7 (`onyx`) Calibration
+- **Dolby Vision White-Point Calibration (`onyx`)**: Calibrated `dolby_vision.cfg` `TPrimaries` white point to Display P3 **D65** (`0.3127 0.3290`) to eliminate the double-warm yellow cast during Dolby Vision playback, aligned `ro.vendor.display.dolbyvision.support=true` to stock, and mapped **Natural (Colorimetric)** in `ColorService`.
+- **No-Sound & Voice Call Fixes (`onyx`)**: Fixed the 3-channel TDM no-sound race on `VIRT` playback (`PCM device 39`) in `aw882xx`, added Xiaomi `SP_Profile` CKV and **SIA91xx** VI/Rdc calibration support in PAL for CN variants, and switched VoIP speaker playback to the `Voice` smartPA profile to eliminate full-volume glitches.
+- **Bluetooth Streaming Stability**: Fixed audio interrupts and session state corruption when codec configuration is bypassed during Bluetooth streaming.
+
 ## 2026-12-16
 
 *Changes since the 13 December OTA release.*
