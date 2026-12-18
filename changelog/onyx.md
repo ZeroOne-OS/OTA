@@ -1,3 +1,27 @@
+## 2026-12-19
+
+*Changes since the 18 December OTA release.*
+
+### Offline Charging (`onyx` & Qualcomm DRM `libminui`)
+- **Fixed Offline Charging Stuck on POCO Logo (`onyx`)**: Enabled Qualcomm atomic DRM `libminui` (`target_recovery_uses_qti_drm`) with `RGBX_8888` pixel format and charger suspend (`ro.charger.enable_suspend`), added `charger_vendor` SELinux permissions for Xiaomi power, Qualcomm battery, display backlight, and graphics sysfs nodes, and added automatic `power_off_mode` re-arming so offline charging works reliably across power-off, unplug/replug, and screen wake/sleep scenarios.
+- **QTI DRM `libminui` Crash Fix**: Fixed an out-of-bounds crash in `MinuiBackendDrmQti::DisableNonMainCrtcs()` on multi-connector Qualcomm SDE displays and hardened atomic plane selection.
+
+### LMOFreeform 120 Hz & Floating Window Fixes
+- **True 120 Hz Floating Window Smoothness**: Replaced `TextureView` with direct hardware-backed `SurfaceView` rendering (`RGBX_8888`, synchronized `SurfaceControl` alpha & `FLAG_SECURE`), preserved batched high-rate touch history for fluid scrolling and flings, engaged 120 Hz pacing while floating windows are active (and released when docked, minimized, or closed), paused virtual display composition when docked to a bubble, and fixed virtual display resize metadata synchronization.
+- **Fullscreen Keyboard (IME) Fix**: Fixed an issue where the keyboard failed to open after maximizing or moving a floating app to fullscreen by clearing `FLAG_ALT_FOCUSABLE_IM` prior to reparenting and fixing cross-display WindowManager/IME focus handoff.
+
+### Play Integrity, Keybox & Auto-Renewing Device RKP
+- **Play Integrity UI/UX Polish**: Refined the **Play Integrity** screen in **ZeroOne Hub** under the **Serene Editorial Material 3 Expressive** style with a live status hero card, 3 frosted status tiles, one-tap **Restart Play Services**, an interactive **Certificate Chain Inspector**, and tap-to-copy fingerprint and serial numbers.
+- **Remove Keybox (Restore Device Default)**: Added a **Remove keybox** button with confirmation dialog to cleanly remove custom/imported keyboxes and revert to native device hardware attestation.
+- **Automatic Device RKP Renewal**: Hardened **Duck RKP** background auto-renewal to recover automatically from network timeouts or interrupted attempts, paired with a daily background CRL revocation and certificate expiry check so RKP stays valid hands-free.
+
+### Zero Lock Studio
+- **Sharp Depth Wallpaper Cutouts**: Fixed blurry subject cutouts and ghosting when enabling **Depth Wallpaper** by saving native-resolution U2-Net-P cutouts with sharp alpha-only edge feathering.
+
+### Audio & SmartPA (POCO F7 / `onyx`)
+- **Boot-Time No-Sound Fix**: Fixed a concurrent shared-GPIO (`-EBUSY`) probe race between the `aw882xx` and `sia91xx` smartPA kernel drivers on boot so speakers initialize reliably after updates.
+- **CN Variant Voice Call Crackling Fix**: Aligned **SIA91xx** voice call speaker protection (`SP`), `VI`, `MFC`, `VCPM`, and stop order in PAL with stock CN HyperOS 4 to resolve voice call crackling on Chinese (`onyx`) units.
+
 ## 2026-12-18
 
 *Changes since the 16 December OTA release.*
