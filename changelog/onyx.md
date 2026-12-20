@@ -1,3 +1,49 @@
+## 2026-12-20
+
+*Changes since the 19 December OTA release.*
+
+### Audio (POCO F7 / `onyx`)
+- **Speaker calibration on CN units**: Fixed the factory speaker calibration being ignored on units with **SIA91xx** amps. Their calibration file is shorter than PAL expected, so it was rejected and every speaker session got default values, with the temperature reference and coefficient left at 0. The measured values are now read the same way stock HyperOS reads them.
+- **Speaker crackling at high volume on CN units**: Added the **SIA91xx speaker monitor** from stock HyperOS. While the speaker plays, it reads the battery voltage every 10 seconds and lowers the amp output step by step as the battery sags (100% down to 63%), to reduce crackling when loud audio pulls the battery voltage down. It only runs on SIA91xx units; Awinic units are unchanged.
+- **Analog USB-C earphones and adapters work again**: on the 6.12 kernel the audio switch never moved to the earphone path, so a USB-C to 3.5 mm adapter was not detected and sound stayed on the speaker.
+- **LHDC 5.0**: Addressed LHDC playing no sound over the DSP encoder. The offload now sends the channel split mode the way the upstream port does.
+
+### Recovery & Updater
+- **Clear install errors in ZeroOne Recovery**: a failed install now shows a status card with the reason and a "What to do" line, instead of a raw `status 1` error. During sideload or an install from internal storage, the card shows the current step, the overall percentage, a progress bar and the elapsed time.
+- **Real install progress in recovery**: the progress bar now moves as the update is written, instead of sitting at the start of each step and then jumping to the end.
+- **Updater checks local packages at import**: a local zip is now checked when you pick it (a valid A/B OTA, made for this device and not older than the installed build), so a damaged or partial download is rejected up front instead of failing part way through. More install errors now get a plain explanation.
+- **About phone → System updates**: opens the Updater directly from About phone.
+
+### SystemUI & Lock Screen
+- **Live charging info on the lock screen**: the charging line now shows the real current and battery voltage while charging, instead of the charger's fixed rated values.
+- **Device controls without unlocking**: "Use device controls without unlocking" now works with the customizable lock screen; controls that need authentication still ask for it.
+- **Tap to wake on pulsing notifications**: a tap on a notification that lights up the screen now wakes the device reliably (before, often only the power key worked).
+- **Notification haptics**: tapping a notification plays a click, and expanding or collapsing one plays a tick. The system Touch feedback setting still applies.
+- **Dynamic Island**: removed the dark corner squares around the media, screen record, live score, flashlight, stopwatch, alarm and ongoing popup cards.
+
+### Haptics & Touch
+- **Stronger keyboard haptics**: keyboard taps now vibrate at the same strength as other taps (they were played at medium intensity).
+- **Glove mode**: the **High touch sensitivity** switch now really turns on glove detection; before, the touch firmware received the command but kept the glove module disabled.
+
+### ZeroEngine & System Services
+- **zeroengined**: ZeroEngine's kernel writes (game thermal loop, CPU/GPU caps, thermal scenario, KProfiles) now run in a separate Rust daemon. If the ZeroEngine app stops during a game, the caps are restored right away instead of staying until the app starts again. Each game session is logged for future tuning.
+- **Device daemons and HALs rewritten in Rust**: thermalbreak, gameaffinity and the light, vibrator, touch, micharge and hypsys services now run as memory-safe Rust ports with the same behaviour as before, and crashes are logged with their reason.
+- **Play Integrity**: fixed the daily fingerprint refresh and RKP renewal check no longer running, because a job left by the old standalone Hub app blocked the new one.
+
+### Apps
+- **ReVanced update guard**: while ReVanced is on, store updates for YouTube and YouTube Music are refused, so an update no longer silently turns ReVanced off. The guard is a switch in **ZeroOne Hub → ReVanced**; ADB installs always go through.
+- **Dual Apps**: clones now get the runtime permissions the original app already has, instead of asking for each one again.
+- **Zero App Suite in 20 languages**: Phone, Messages, Contacts and Gallery are now translated into Arabic, German, Spanish, French, Hindi, Italian, Japanese, Korean, Malay, Dutch, Polish, Brazilian Portuguese, Russian, Thai, Turkish, Ukrainian, Vietnamese, and Simplified and Traditional Chinese. The default Messages quick replies now follow the system language.
+- **ZeroOne Phone**: the speed dial hint no longer covers the digits on the in-call dialpad.
+- **Zero Launcher**: long-press shortcut popups with many system shortcuts list them as rows while they fit half the screen, and the compact icon row now always fits the screen width instead of being cut off on both sides.
+
+### Kernel & Platform
+- **Kernel 6.12.122** with Qualcomm **KERNEL.PLATFORM.5.0.r1-21600**, plus security fixes in the Qualcomm modules (kgsl, qseecom, tz_log) and updated touch drivers.
+- Synced with **LineageOS 24.0** (20 December).
+
+### Known Issues
+- On CN units (SIA91xx amps), **WhatsApp and other VoIP calls** can still crackle at high volume on the earpiece and speaker. Regular phone calls are not affected. Under investigation.
+
 ## 2026-12-19
 
 *Changes since the 18 December OTA release.*
