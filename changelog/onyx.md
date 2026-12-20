@@ -42,7 +42,7 @@
 - Synced with **LineageOS 24.0** (20 December).
 
 ### Known Issues
-- On CN units (SIA91xx amps), **WhatsApp and other VoIP calls** can still crackle at high volume on the earpiece and speaker. Regular phone calls are not affected. Under investigation.
+- On CN units (SIA91xx amps), **WhatsApp and other VoIP calls** can still crackle on the **earpiece** above 80% call volume; 80% and below is clean. The speaker and regular phone calls are not affected.
 
 ## 2026-12-19
 
