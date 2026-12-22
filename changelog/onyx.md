@@ -105,7 +105,7 @@
 - **Sharing** asks about the place and camera data. If they can't be removed, the picture is no longer sent.
 
 ### Other Apps
-- **ZeroLog** (new): live system and kernel logs, automatic capture, a rolling buffer for problems that just happened, and a privacy scrubber before you share. It can also **keep the log through a freeze or sudden restart** (Tools → Auto, off by default).
+- **ZeroLog** (new): live system and kernel logs, automatic capture, a rolling buffer for problems that just happened, and a privacy scrubber before you share. It can also **keep the log through a freeze or sudden restart** (System → Auto, off by default).
 - **Phone, Messages, Contacts and Gallery** are now available in 20 languages.
 - **ReVanced guard**: blocks store updates of YouTube and YouTube Music while ReVanced is on, so they no longer switch it off. Can be turned off in the Hub.
 - **Dual Apps**: clones get the permissions the original app already has.
