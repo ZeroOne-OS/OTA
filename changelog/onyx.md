@@ -6,6 +6,8 @@
 - **Lock Studio** redesigned as a full-screen lock screen editor, with cleaner depth cutouts.
 - **QS Studio**: build your own Quick Settings panel with a live preview.
 - **Over 40 new tools in ZeroOne Hub** for power, privacy, network, display, sound and gestures.
+- **Ad blocking for the whole phone**, without a VPN.
+- **Phone, Messages, Contacts and Gallery** redesigned.
 - **ZeroLog**, a new app to record logs without a PC.
 - **Smoother floating windows** that stay live while you resize them.
 - Important fixes for **video codec crashes** and for **calls that could not be answered after a restart**.
@@ -14,6 +16,8 @@
 - **Video codec crashes (`onyx`)**: fixed a memory error that crashed the hardware video codec again and again, cutting off video playback, recording and video calls.
 - **Calls before the first unlock**: fixed the Phone app crashing on an incoming call after a restart, before the phone was unlocked. The call could not be answered.
 - **Incoming calls with Dynamic Island on**: fixed calls that did not show on screen.
+- **GPU recovery (`onyx`)**: added two Qualcomm fixes that help the phone recover from a GPU error instead of freezing.
+- **Contacts backup**: a backup now holds everything about a contact. Older ones only had names, numbers and mail addresses, so **please make a new backup**.
 - **Auto brightness**: the light sensor is no longer restarted every 3 seconds in steady light.
 - **Black text in dark theme**: fixed unreadable titles and icons in ZeroOne Hub, Settings, ZeroEngine, ZeroDolby, AppLocker, Bypass Charging, Contacts, Gallery and floating windows.
 
@@ -30,7 +34,8 @@
 ### Quick Settings & Status Bar
 - **QS Studio**: tile shape, size, spacing, rim, corners, transparency and colors, ready-made recipes, undo, and a comparison with the original style.
 - **QS info widget** with three modes: power and heat, agenda and alarm, or network and storage.
-- **8 new battery icons**: iOS capsule, HyperOS, One UI, Upright, Segments, Gauge, Prism and Squircle.
+- **8 new battery icons**: iOS capsule, HyperOS, One UI, Upright, Segments, Gauge, Prism and Squircle. The level inside them is larger and easier to read.
+- **Battery bar**: now part of the status bar, 0.5 to 5 mm thick, and it no longer stays on top of full-screen games.
 - Fixed tile layouts with an odd number of columns, duplicated cards, and the media player in the Nothing OS style.
 
 ### Dynamic Island
@@ -38,6 +43,12 @@
 - Shows the **group name** for WhatsApp and other chat apps.
 - Fixed the blur that stayed behind after a notification closed, notifications that showed twice, the cut-off call timer and dark corners around the cards.
 - Regular heads-up notifications work again when the island is off.
+
+### Ad Blocking
+- Blocks ads and trackers in all apps, right on the phone: no VPN and no other company's server. Off by default, in **ZeroOne Hub → Privacy → Ad blocking**.
+- **Three levels** with HaGeZi's lists, updated once a day on Wi-Fi. You can add your own lists and rules.
+- **Pause** it, leave single apps out, or check whether blocking is why an app does not work.
+- A record of what was blocked is kept for one day and can be switched off. There is also a Quick Settings tile.
 
 ### ZeroOne Hub: New Tools
 - **App rules**: every per-app setting on one page. Refresh rate, orientation, reading mode, app and text size, firewall (without a VPN), VPN bypass, autostart, freezing, motion sensors (stops shake-to-open ads), clipboard, private keyboard, empty data and hiding in Recents.
@@ -62,12 +73,40 @@
 - **Live resize**: the app keeps running instead of freezing into a stretched picture, and the corner follows your finger.
 - Dragging a window no longer lags behind, and touches reach the app more evenly.
 - Videos and games that ask for landscape now turn the window correctly.
+- Fixed the sidebar crashing whenever WebView was updated.
 - **Clear all** is now also there when Recents is opened from a landscape app.
 - New **Recents card corner styles**, launcher dock corner radius, icon label backdrop and a real-time blur switch.
 
-### Apps
-- **ZeroLog** (new): live system and kernel logs, automatic capture, a rolling buffer for problems that just happened, and a privacy scrubber before you share.
-- **Phone, Messages, Contacts and Gallery** are now available in 20 languages. The Phone app uses the system call notification style.
+### Phone
+- **Slide to answer**, so a pocket can't pick up. The two buttons can be brought back in the settings.
+- **Fewer buttons in a call**: mute, speaker and keypad stay in place, the rest is behind **More**.
+- **After a call**: send a message, take a note, set a reminder or call again. Can be turned off.
+- **Dialpad**: suggests people by name or number while you type, and closes with a swipe down. Hold a key for speed dial.
+- **Swipe a call** to delete it, with undo, or to write a message. Hold it to select several.
+- New look for call details, favorites and conference calls.
+
+### Messages
+- **Chats, Codes and Vault** in a bottom bar, and a button to copy a code right from the list.
+- **Search** looks through all messages, and can be narrowed to links, pictures or places.
+- **Spam** has its own list, with the reason for each chat. Contacts and people you answered are never marked as spam.
+- Move a scheduled message to another time, retry a failed one or send it with the other SIM, and attach recent pictures or a place.
+- **Vault**: hidden chats no longer show up in the archive, the widget and the share list, and stay out of screenshots.
+
+### Contacts
+- **Contacts, Groups and Tidy up** in a bottom bar. Swipe right to call, left to write a message.
+- **Tidy up** shows people saved twice side by side, and can make a backup every month.
+- Write to a whole group, show any contact as a QR code, and undo a deletion.
+- The country code now follows your SIM. It was always +62.
+
+### Gallery
+- **Photos, Albums and Clean up** in a bottom bar. Pinch to change the columns, hold and slide to select many.
+- **Clean up** shows what takes space and lets you choose what to delete, instead of moving everything to the trash at once.
+- **Videos** have a timeline, and play at double speed while you hold them.
+- **Sharing** asks about the place and camera data. If they can't be removed, the picture is no longer sent.
+
+### Other Apps
+- **ZeroLog** (new): live system and kernel logs, automatic capture, a rolling buffer for problems that just happened, and a privacy scrubber before you share. It can also **keep the log through a freeze or sudden restart** (Tools → Auto, off by default).
+- **Phone, Messages, Contacts and Gallery** are now available in 20 languages.
 - **ReVanced guard**: blocks store updates of YouTube and YouTube Music while ReVanced is on, so they no longer switch it off. Can be turned off in the Hub.
 - **Dual Apps**: clones get the permissions the original app already has.
 - Music no longer starts by itself after you leave TikTok, Reels or Shorts for another media app.
