@@ -1,3 +1,105 @@
+## 2026-12-28
+
+*Changes since the 22 December OTA release.*
+
+### Highlights
+- **Android 17 QPR2** with the December 2026 security patch.
+- **One new design** for Settings, ZeroOne Hub, ZeroEngine, ZeroLog, ZeroDolby, Updater and the launcher settings.
+- **Lock Studio** now fills the whole screen, also while you choose a style.
+- **Wi-Fi Calling works** on `onyx`.
+- **Eleven charging animations**, with a calm version on the lock screen while the phone charges.
+- **Lock screen info**: battery, volume, speeds and temperature under the clock.
+- **Four new Quick Settings styles**, and four more redrawn.
+- **Frame generation** and a **root switch**, both off by default.
+
+### Before You Update
+- **Going back**: returning to an older build after this one needs a data wipe, because of the newer security patch level.
+- **Phones without encryption (DFE)**: install this build once from ZeroOne Recovery (**Install → ADB Sideload**), without formatting. Later updates are meant to work from the Updater again.
+- **DFE from another zip**: run **Wipe / DFE → Migrate legacy DFE (keep data)** in our recovery first. Without it, the update can turn encryption on over your data.
+
+### Important Fixes
+- **Wi-Fi Calling (`onyx`)**: the phone dropped every packet the modem sent over Wi-Fi, so it could never connect. Your operator still has to support it. The status bar now shows its icon as well.
+- **Volume in WhatsApp and other VoIP calls (`onyx`)**: the volume keys now change the earpiece volume.
+- **Microphone in VoIP calls**: fixed the microphone going silent when the screen turned off during a call.
+- **Black screen on incoming calls (`onyx`)**: a wrong reading of the proximity sensor can no longer hide the call.
+- **Late notifications on Wi-Fi**: some routers drop quiet connections after about 90 seconds, so messages came minutes late. The phone now notices such networks and keeps the connection alive, only there.
+- **Smart Pixels** no longer blocks touches in apps.
+- **Scrambled PIN layout**: the switch in the Hub now works.
+- **Flashlight** works right after a restart, without opening the camera first.
+- **Fast charging (`onyx`)**: a charger that loses contact for a moment is checked again, instead of staying slow until you replug it.
+
+### Settings & ZeroOne Apps
+- **New design** across all of them, with two looks to choose from in the Hub.
+- **Settings home** starts with how the phone is doing and what needs attention: an update, a low battery or full storage. Show it as a list or as tiles.
+- **About phone**: tap to copy. Phone number, SIM and IMEI stay covered until you tap them.
+- **Battery**: time left, the last 24 hours and the charging mode on one page.
+- **Launcher settings**: search, and a drawing of what each change does.
+- **ZeroDolby** shows what shapes the sound right now, and every change can be undone.
+- Bright color fields are now dark in the dark theme, and status bar icons stay readable on every page.
+
+### Lock Screen
+- **Lock Studio**: swipe through every style at full size on your own wallpaper. The editor shows one control at a time, so the lock screen stays visible.
+- **Lock screen info**: three looks, and you choose what it shows. Off by default.
+- **Charging animations** play for wired and wireless chargers. "None" now really means none.
+- Styles with their own backdrop, such as Color-Pop, now follow the current wallpaper.
+- Lock Studio no longer opens by itself after a touch in your pocket.
+- The chosen clock no longer falls back to the default one after a System UI restart.
+
+### Notifications With the Screen Off
+- Notifications that arrive together are shown below each other, and stay long enough to be read.
+- More messages from the same chat no longer light up the screen again and again.
+- New option **Important notifications only**: just people, calls, alarms and reminders turn the screen on.
+
+### Quick Settings & Status Bar
+- **New styles**: Blocks, One UI, Nothing Stack and HyperOS Stack. The OriginOS, HyperOS, One UI and Nothing styles were redrawn, with icons of their own.
+- **Sliders**: choose their size, and show or hide brightness and volume.
+- **Network speed**: eight looks, download and upload apart, on the left or right side. It no longer measures while the screen is off.
+- **Battery icon size** can be set, and the **battery ring** now fits the camera. Its size and position can be adjusted.
+- New **adaptive brightness** tile.
+- Less empty space between status bar icons.
+
+### Dynamic Island
+- Text stays readable on a see-through card, whatever is behind it.
+- The width slider now works over its whole range.
+
+### Games & ZeroEngine
+- **Frame generation** (experimental): makes a 30 fps game look like 60, or 60 like 120. For OpenGL games, turned on per game. Controls react about one frame later, and it is not offered for games against other players.
+- **Session report**: corrected temperatures, the frame rate curve, and the count of throttles and drops.
+- The crosshair is now shown at full strength.
+
+### Apps & Launcher
+- **App rules → Auto start**: a list of all your apps with one switch each.
+- **Folder styles** now work at every folder size.
+- Fixed icons of the last page staying visible with the Depth and Stack page effects.
+- Status bar icons now fit a see-through app drawer.
+- The navigation bar moves a little over time to prevent burn-in.
+- **ZeroLog**: sharing a log to Telegram and other apps works, and a saved time window is now complete.
+- **Contacts**: the edit button is no longer hidden under the status bar.
+- **Dual Apps** is now the one place to clone apps. Clones made in Settings stay until you delete them.
+
+### Root
+- **ZeroOne Hub → System → Root** turns KernelSU-Next on or off without a PC. It asks for your fingerprint or screen lock, and takes a restart.
+- Read the notes on that page first: banking apps may stop working.
+
+### Audio & Bluetooth (POCO F7 / `onyx`)
+- **LHDC 5.0**: fixed earbuds playing no sound. The Dolby effect does not run while LHDC is playing.
+- **aptX Adaptive and Lossless**: addressed crackling.
+- The developer option that turns off Bluetooth hardware offload now survives a restart.
+
+### Performance & Battery
+- **Smoother scrolling (`onyx`)**: the processor now also helps apps that draw their frames late, not only games.
+- **Settings and our everyday apps** open faster after an update.
+- **Wireless debugging** no longer keeps waking the phone while the screen is off.
+- Turned off a Xiaomi drop sensor that ran all the time (`onyx`).
+
+### Kernel & Platform
+- **Kernel 6.12.123** with Qualcomm KERNEL.PLATFORM.5.0.r1-21700 and Google's latest `android16-6.12` fixes.
+- Synced with **LineageOS 24.2**.
+
+### Known Issues
+- **CN units (SIA91xx amps)**: the earpiece may still crackle now and then in WhatsApp and other VoIP calls. Please report if it still happens on this build.
+- **aptX Lossless**: please report if you still hear crackling, with the name of your earbuds.
+
 ## 2026-12-22
 
 *Changes since the 19 December OTA release.*
