@@ -5,8 +5,8 @@ What ZeroOne OS phones read from this branch (`zero-17`, one branch per Android 
 | File | Read by | URL |
 |---|---|---|
 | `<device>.json` | Updater (`updater_server_url`) | `https://raw.githubusercontent.com/ZeroOne-OS/OTA/zero-17/{device}.json` |
-| `changelog/source.md` | ZeroOne Hub, Changelog → Source | `https://raw.githubusercontent.com/ZeroOne-OS/OTA/zero-17/changelog/source.md` |
-| `changelog/<device>.md` | ZeroOne Hub, Changelog → Device | `https://raw.githubusercontent.com/ZeroOne-OS/OTA/zero-17/changelog/{device}.md` |
+| `changelog/source.md` | ZeroOne Hub, Source changelogs | `https://raw.githubusercontent.com/ZeroOne-OS/OTA/zero-17/changelog/source.md` |
+| `changelog/<device>.md` | ZeroOne Hub, Device changelogs | `https://raw.githubusercontent.com/ZeroOne-OS/OTA/zero-17/changelog/{device}.md` |
 | `info/device-info.json` | Updater (`device_info_url`) | `https://raw.githubusercontent.com/ZeroOne-OS/OTA/zero-17/info/device-info.json` |
 
 `{device}` is `ro.zeroone.device` (`onyx`).
