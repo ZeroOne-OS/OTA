@@ -1,3 +1,12 @@
+## 2026-12-28
+
+### Device
+- **Kernel:** Disable LazyRCU
+- **Kernel:** Now Using Latest Clang from Soong
+
+### Vendor
+- **PerfD:** Add Android 17 TftLite for BoostFramework
+
 ## 2026-12-18
 
 ### Device
