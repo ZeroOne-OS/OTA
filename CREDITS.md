@@ -20,9 +20,9 @@
 - **PropImitationHooks & Keystore2 authors**: Adithya R, Jyotiraditya Panda, basamaryan, bheatleyyy, Abhay Singh Gill, aswin7469, Simão Gomes Viana, Akash Srivastava, XiaoTong6666, uwu-gl, kenway214, tejas101k, NurKeinNeid, WilliamSado, felix, and contributors
 - **Xiaomi / HyperOS**: sensor policies & dual-ALS arbitration logic
 
-### Bug Tracker
-Found an issue? Report bugs and attach logs at:
-- [bugs.fakhrads.dev](https://bugs.fakhrads.dev)
+### Bug Reports
+Found an issue? Tell us in the Telegram group:
+- [@zerooneos_chats](https://t.me/zerooneos_chats)
 
 ### Support the Project
 Maintaining ZeroOne OS, test devices, and cloud compile infrastructure takes time and resources. If you enjoy this ROM and want to support development:

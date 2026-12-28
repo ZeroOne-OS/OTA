@@ -1,10 +1,12 @@
 {
   "onyx": {
     "name": "POCO F7",
-    "maintainer": "fakhrads"
+    "maintainer": "fakhrads",
+    "support_group": "https://t.me/zerooneos_chats"
   },
   "garnet": {
     "name": "Redmi Note 13 Pro 5G / POCO X6 5G",
-    "maintainer": "Jotanh"
+    "maintainer": "Jotanh",
+    "support_group": "https://t.me/zerooneos_chats"
   }
 }
