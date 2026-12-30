@@ -34,9 +34,9 @@ Coming from HyperOS, Evolution X, DerpFest, or any other ROM? Perform a clean fl
    If the device does not boot into recovery automatically: power off the device, then hold **Volume Up + Power** until the MI logo appears and release.
 
    > Touch input works in recovery on most devices. If touch does not respond, use Volume keys to navigate and Power to confirm.
-5. In recovery, select **Wipe / DFE** → **Format data/factory reset**, and confirm.
+5. In recovery, select **Factory reset** → **Format data/factory reset**, and confirm.
    This removes encryption and wipes internal storage cleanly for first boot.
-6. Return to the main menu, select **Install** → **ADB Sideload**, then sideload the ROM:
+6. Return to the main menu, select **Install update** → **ADB Sideload**, then sideload the ROM:
    ```
    adb sideload ZeroOne-v17-<date>-onyx-<type>-<hash>.zip
    ```
