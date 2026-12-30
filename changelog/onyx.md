@@ -1,3 +1,42 @@
+## 2026-12-30
+
+*Changes for the POCO F7 (`onyx`) since the 28 December release. What changed on every phone is in [source.md](source.md).*
+
+### Highlights
+- **Linux 7.3**: the kernel moves up from 6.12.
+- **Better Wi-Fi**: the right radio data for this phone, and 6 GHz where your country allows it.
+- **aptX Lossless**: found and fixed the cause of the constant crackle.
+- **Automatic brightness** moves smoothly and ignores lamps behind the phone.
+
+### Before You Update
+- **New kernel**: make a backup first. If the phone does not start, it goes back to the previous build by itself.
+- **Root**: use only the root files of this build. Kernel modules made for 6.12 do not load on 7.3.
+
+### Kernel
+- **Linux 7.3.6**, from Google's `android18-7.3` branch, with the drivers of this phone moved over from our 6.12 kernel. It is called ZeroKernel.
+- WALT, KProfiles and BBRv3 are still there.
+
+### Wi-Fi
+- **Radio data**: the phone used the files of a Qualcomm test board, not its own. In Indonesia, for example, 5 GHz networks were held to a fraction of their speed.
+- **6 GHz** is on, also in countries that opened it only recently, such as Indonesia and Vietnam. A hotspot can use it too, where that is allowed.
+
+### Audio & Bluetooth
+- **aptX Adaptive Lossless**: the phone sent sound in uneven pieces, heard as a constant crackle.
+- **Bluetooth** could stop turning on after a day of use, until a restart.
+
+### Calls & Mobile Network
+- **Video calls of your operator**: switching a call to video no longer freezes the phone app.
+- **5G standalone** can be turned off for each SIM, on its page in Settings or with a tile. This helps where standalone coverage is weak.
+
+### Display
+- **Automatic brightness** takes about four seconds to brighten and darkens slowly, in place of jumps.
+- **A lamp behind the phone** no longer brightens the screen in a dark room.
+- **Green line at the fingerprint sensor**: addressed for 60 and 90 Hz.
+
+### Known Issues
+- **Linux 7.3 is new**: please report anything that worked on the last build and does not now, with a log from ZeroLog.
+- **CN units (SIA91xx amps)**: the earpiece may still crackle now and then in WhatsApp and other VoIP calls.
+
 ## 2026-12-28
 
 *Changes for the POCO F7 (`onyx`) since the 22 December OTA release. What changed on every phone is in [source.md](source.md).*
@@ -9,8 +48,8 @@
 - **Frame generation** and a **root switch**, both off by default.
 
 ### Before You Update
-- **Phones without encryption (DFE)**: install this build once from ZeroOne Recovery (**Install → ADB Sideload**), without formatting. Later updates are meant to work from the Updater again.
-- **DFE from another zip**: run **Wipe / DFE → Migrate legacy DFE (keep data)** in our recovery first. Without it, the update can turn encryption on over your data.
+- **Phones without encryption (DFE)**: install this build once from ZeroOne Recovery (**Install update → ADB Sideload**), without formatting. Later updates are meant to work from the Updater again.
+- **DFE from another zip**: run **Factory reset → Migrate legacy DFE (keep data)** in our recovery first. Without it, the update can turn encryption on over your data.
 
 ### Calls
 - **Wi-Fi Calling**: the phone dropped every packet the modem sent over Wi-Fi, so it could never connect. Your operator still has to support it.

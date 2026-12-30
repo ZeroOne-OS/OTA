@@ -3,6 +3,68 @@
 What changed in ZeroOne OS on every phone. What only concerns one phone is in its own file,
 `<device>.md`, next to this one. The two were one file until 22 December 2026.
 
+## 2026-12-30
+
+*Changes since the 28 December release.*
+
+### Highlights
+- **ZeroOne Hub is easier to find your way in**: one list of 14 subjects, and every setting in one place.
+- **Dynamic Island** redrawn, with two looks and more things it can show.
+- **Adaptive tone**: the screen gets warmer in the dark.
+- **Screen on and off animations** now run smoothly.
+- **Fixes** for most of what was reported on the last build.
+
+### Important Fixes
+- **Keyboard**: if it does not come up after a clean flash, the phone now brings it back by itself, without a restart.
+- **Touch**: the lower part of the screen could stop reacting after a quick fingerprint unlock, when a fingerprint animation was chosen.
+- **Control Center** no longer freezes over a call or another app on the lock screen.
+- **Colors from the wallpaper** are applied right after a clean flash. Before, the phone stayed blue until a restart.
+- **Music** in the WhatsApp music picker and other AAC files played as silence or noise.
+- **Dual Apps**: WeChat and other cloned apps that log in through a web page work again.
+- **Fingerprint setup** shows its preview again.
+- **First tap after going back** is no longer lost.
+- **Flashlight**: the lowest level in Dynamic Island no longer crashes System UI.
+
+### ZeroOne Hub
+- **One list of subjects** in place of the old tabs. Prefer a bar at the bottom? Choose it in **Theme and icons → Settings and ZeroOne apps → First page of ZeroOne Hub**.
+- Pages and switches are named after what they do. The search still knows the old names, and opens a page at the right setting.
+- An app's **App info** now links to its ZeroOne rules.
+- **Profile backup** also keeps the new settings.
+
+### Dynamic Island
+- **Two looks**: Tonal, in the colors of your theme, and Ink, all black.
+- **Shows more**: calls, directions, codes, timers, recordings, charging, low battery, Bluetooth, hotspot and copied text. Choose which ones in the Hub.
+- **Two things at once**: the second one waits as a small bubble. Tap it to swap.
+- Press and hold for the buttons, without opening the card.
+- The pill and its cards take up less space.
+
+### Display
+- **Adaptive tone** goes by the light around you and the time of day. You choose how warm it gets. Off by default, with a tile.
+- **Screen on and off animations**: sharper, with even movement, and no flicker when you wake the phone right away.
+- **Brightness curve**: the one you set in the Hub is no longer replaced by a learned one.
+
+### Hotspot & Volume
+- **Hotspot page** in Settings shows the connected devices, the data they used, and a data limit after which the hotspot turns off.
+- **Custom limits** for data and time, and only what the hotspot used is counted.
+- Only the bands that your country allows are offered.
+- **Volume panel**: can show the volume as a percentage. Off by default.
+- **Playing sound from several apps at once** works without a restart.
+
+### Lock Screen & Status Bar
+- Date and weather are shown only once.
+- The status bar no longer moves when you unlock.
+- New **VoLTE, VoNR and Wi-Fi Calling icons**, in two designs.
+- **Wallpaper & style** and the launcher now show the same recent wallpapers.
+
+### Updater
+- Release notes for every phone and for your phone are on two pages.
+- Downloads and guides open on [zerooneos.org](https://zerooneos.org).
+- A download that was interrupted continues more reliably.
+- Fixed a crash when an update page opened behind the lock screen.
+
+### Platform
+- Synced with **LineageOS 24.2**.
+
 ## 2026-12-28
 
 *Changes since the 22 December release.*
