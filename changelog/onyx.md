@@ -1,20 +1,26 @@
-## 2026-12-30
+## 2026-12-31
 
-*Changes for the POCO F7 (`onyx`) since the 28 December release. What changed on every phone is in [source.md](source.md).*
+*Changes for the POCO F7 (`onyx`) since the 28 December release. This build takes the place of the one from 30 December; what is new since that one is marked with* **(new)**. *What changed on every phone is in [source.md](source.md).*
 
 ### Highlights
 - **Linux 7.3**: the kernel moves up from 6.12.
+- **Two causes of random restarts fixed** (new).
 - **Better Wi-Fi**: the right radio data for this phone, and 6 GHz where your country allows it.
 - **aptX Lossless**: found and fixed the cause of the constant crackle.
 - **Automatic brightness** moves smoothly and ignores lamps behind the phone.
 
 ### Before You Update
+- **On the 30 December build?** Please update: that build could restart by itself.
 - **New kernel**: make a backup first. If the phone does not start, it goes back to the previous build by itself.
 - **Root**: use only the root files of this build. Kernel modules made for 6.12 do not load on 7.3.
 
 ### Kernel
 - **Linux 7.3.6**, from Google's `android18-7.3` branch, with the drivers of this phone moved over from our 6.12 kernel. It is called ZeroKernel.
 - WALT, KProfiles and BBRv3 are still there.
+
+### Random Restarts (new)
+- **Graphics memory**: a mistake in our move to Linux 7.3 could restart the phone at any moment, for example while the screen rotated. Only the 30 December build has it.
+- **Sound**: the audio driver could release memory that the sound chip was still reading, and the phone restarted while it played or recorded something. Older builds have this one too.
 
 ### Wi-Fi
 - **Radio data**: the phone used the files of a Qualcomm test board, not its own. In Indonesia, for example, 5 GHz networks were held to a fraction of their speed.
@@ -23,10 +29,11 @@
 ### Audio & Bluetooth
 - **aptX Adaptive Lossless**: the phone sent sound in uneven pieces, heard as a constant crackle.
 - **Bluetooth** could stop turning on after a day of use, until a restart.
+- **HD voice for calls** (new): a switch on the Bluetooth page of Settings, for earbuds that support it. Off by default.
 
 ### Calls & Mobile Network
 - **Video calls of your operator**: switching a call to video no longer freezes the phone app.
-- **5G standalone** can be turned off for each SIM, on its page in Settings or with a tile. This helps where standalone coverage is weak.
+- **5G standalone** can be turned off for each SIM, on its page in Settings or with a tile. This helps where standalone coverage is weak. In the 30 December build the switch did nothing; now it works.
 
 ### Display
 - **Automatic brightness** takes about four seconds to brighten and darkens slowly, in place of jumps.

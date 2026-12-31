@@ -3,15 +3,16 @@
 What changed in ZeroOne OS on every phone. What only concerns one phone is in its own file,
 `<device>.md`, next to this one. The two were one file until 22 December 2026.
 
-## 2026-12-30
+## 2026-12-31
 
-*Changes since the 28 December release.*
+*Changes since the 28 December release. This build takes the place of the one from 30 December; what is new since that one is marked with* **(new)**.
 
 ### Highlights
 - **ZeroOne Hub is easier to find your way in**: one list of 14 subjects, and every setting in one place.
 - **Dynamic Island** redrawn, with two looks and more things it can show.
 - **Adaptive tone**: the screen gets warmer in the dark.
 - **Screen on and off animations** now run smoothly.
+- **16 ZeroOne wallpapers** (new), with the blue logo as the default.
 - **Fixes** for most of what was reported on the last build.
 
 ### Important Fixes
@@ -22,6 +23,8 @@ What changed in ZeroOne OS on every phone. What only concerns one phone is in it
 - **Music** in the WhatsApp music picker and other AAC files played as silence or noise.
 - **Dual Apps**: WeChat and other cloned apps that log in through a web page work again.
 - **Fingerprint setup** shows its preview again.
+- **Calls** (new): Dynamic Island and a second small pill showed the same call. Now there is one.
+- **Pop-up notifications** (new): the blur no longer appears at full size before the card has opened.
 - **First tap after going back** is no longer lost.
 - **Flashlight**: the lowest level in Dynamic Island no longer crashes System UI.
 
@@ -37,6 +40,8 @@ What changed in ZeroOne OS on every phone. What only concerns one phone is in it
 - **Two things at once**: the second one waits as a small bubble. Tap it to swap.
 - Press and hold for the buttons, without opening the card.
 - The pill and its cards take up less space.
+- **When you tap it** (new): open the full card, a compact one, or the full card below the status bar.
+- **Music** (new): long tracks show their hours, and live streams no longer have a seek bar.
 
 ### Display
 - **Adaptive tone** goes by the light around you and the time of day. You choose how warm it gets. Off by default, with a tile.
@@ -55,6 +60,11 @@ What changed in ZeroOne OS on every phone. What only concerns one phone is in it
 - The status bar no longer moves when you unlock.
 - New **VoLTE, VoNR and Wi-Fi Calling icons**, in two designs.
 - **Wallpaper & style** and the launcher now show the same recent wallpapers.
+- **Lock Studio** (new): the long press on the lock screen that opens it can be switched off.
+- **Boot animation** (new): follows your light or dark theme.
+
+### 0ne Sound (new)
+- **ZeroDolby is now called 0ne Sound**, with a new icon. Your sound settings stay as they are.
 
 ### Updater
 - Release notes for every phone and for your phone are on two pages.
